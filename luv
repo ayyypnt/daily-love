@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>บอกรักประจำวัน 💖</title>
+  <meta name="description" content="หน้าเว็บน่ารักๆ สำหรับบอกรักกันทุกวัน" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff1f5; /* pink 50 */
+      --bg2:#e0f2fe; /* sky 100 */
+      --glass:rgba(255,255,255,.72);
+      --ink:#3a2434;
+      --accent:#ff80b5;
+      --accent-2:#7dd3fc;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:"Kanit", system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Thai", sans-serif;
+      background:
+        /* candy stripes */
+        repeating-linear-gradient(135deg, rgba(255,182,193,.16) 0 22px, rgba(173,216,230,.16) 22px 44px),
+        /* soft gradient */
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100vh; overflow-x:hidden; color:var(--ink);
+    }
+
+    /* cute polka + star overlay */
+    .pattern{position:fixed; inset:0; pointer-events:none; opacity:.35; z-index:0}
+    .pattern::before, .pattern::after{content:""; position:absolute; inset:0}
+    .pattern::before{
+      background:
+        radial-gradient(circle at 12% 20%, #ffd6e5 2px, transparent 2.1px),
+        radial-gradient(circle at 38% 68%, #c9f1ff 2px, transparent 2.1px),
+        radial-gradient(circle at 78% 30%, #ffe7b3 2px, transparent 2.1px),
+        radial-gradient(circle at 65% 85%, #e7ddff 2px, transparent 2.1px);
+      background-size: 90px 90px, 120px 120px, 140px 140px, 160px 160px;
+      mix-blend-mode:multiply;
+    }
+    .pattern::after{
+      --s: 18px;
+      background:
+        conic-gradient(from .125turn at 10% 15%, #ffd2e6 0 25%, transparent 0 100%),
+        conic-gradient(from .125turn at 80% 70%, #d9f3ff 0 25%, transparent 0 100%),
+        conic-gradient(from .125turn at 30% 80%, #ffe7b3 0 25%, transparent 0 100%),
+        conic-gradient(from .125turn at 60% 35%, #e8dcff 0 25%, transparent 0 100%);
+      background-size: var(--s) var(--s); background-repeat:no-repeat;
+    }
+
+    .container{display:grid; place-items:center; min-height:100vh; position:relative; z-index:1; padding:24px}
+    .stage{position:relative; width:min(760px,96vw)}
+
+    .card{
+      width:100%; backdrop-filter:blur(12px) saturate(140%);
+      background:var(--glass); border-radius:28px; text-align:center;
+      box-shadow:0 10px 40px rgba(255,105,180,.18);
+      padding:28px 24px; border:2px dotted #ffc7dd;
+      /* scalloped mask edge */
+      --r:22px;
+      -webkit-mask:
+        radial-gradient(var(--r) at left bottom, transparent 98%, #000) 0 calc(-1*var(--r))/calc(2*var(--r)) 100%,
+        radial-gradient(var(--r) at right bottom, #000 98%, transparent) 0 0/ calc(2*var(--r)) 100%;
+              mask:
+        radial-gradient(var(--r) at left bottom, transparent 98%, #000) 0 calc(-1*var(--r))/calc(2*var(--r)) 100%,
+        radial-gradient(var(--r) at right bottom, #000 98%, transparent) 0 0/ calc(2*var(--r)) 100%;
+    }
+
+    /* washi tapes on the card */
+    .tape{position:absolute; width:140px; height:30px; background:repeating-linear-gradient(45deg,#ffe4ec 0 12px,#fff 12px 24px); box-shadow:0 6px 14px rgba(0,0,0,.12); opacity:.92; border-radius:8px}
+    .t1{top:-12px; left:18px; transform:rotate(-7deg)}
+    .t2{top:-12px; right:18px; transform:rotate(7deg)}
+
+    /* kawaii stickers around the frame */
+    .sticker{position:absolute; font-size:34px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.15)); animation:floaty 6s ease-in-out infinite}
+    .s1{left:-14px; top:28px; animation-delay:.2s}
+    .s2{right:-10px; bottom:36px; animation-delay:1.1s}
+    .s3{left:8px; bottom:-10px; animation-delay:.6s}
+    .s4{right:12px; top:50%; transform:translateY(-50%); animation-delay:.9s}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    .title{font-size:2em; margin-bottom:6px}
+    .subtitle{opacity:.8; margin:0 0 12px 0}
+    .message{font-size:1.2em; background:#fff; padding:20px; border-radius:16px; margin:16px 0; box-shadow:0 8px 26px rgba(255,192,203,.22)}
+
+    .actions button{margin:6px; padding:10px 16px; border:none; border-radius:12px; cursor:pointer; font-weight:600}
+    .btn-primary{background:linear-gradient(135deg,#ff8dcf,#ff65a3); color:#fff}
+    .btn-ghost{background:#fff; border:1px solid #ffd6e5}
+  </style>
+</head>
+<body>
+  <div class="doodle d1">🌸</div>
+  <div class="doodle d2">🐻</div>
+  <div class="doodle d3">💌</div>
+  <div class="doodle d4">⭐</div>
+
+  <div class="container">
+    <div class="stage">
+      <div class="tape t1" aria-hidden="true"></div>
+      <div class="tape t2" aria-hidden="true"></div>
+      <div class="sticker s1" aria-hidden="true">🧸</div>
+      <div class="sticker s2" aria-hidden="true">🌈</div>
+      <div class="sticker s3" aria-hidden="true">🍓</div>
+      <div class="sticker s4" aria-hidden="true">⭐</div>
+      <div class="card">
+        <h1 class="title">💖 Daily Love Note 💖</h1>
+        <p class="subtitle" id="today"></p>
+        <div class="message" id="msg"></div>
+        <div class="actions">
+          <button class="btn-primary" onclick="newMsg()">สุ่มข้อความใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script>
+    // Thai love messages (expanded)
+    const msgs=[
+      "รักเธอทุกวันเลยนะ 💕",
+      "คิดถึงเสมอ แม้ไม่ได้เจอทุกวัน 🌸",
+      "เธอคือกำลังใจที่ดีที่สุดของเรา 🐻",
+      "ทุกนาทีที่ผ่านไป มีแต่เธออยู่ในใจ 💌",
+      "วันนี้ก็รักเหมือนเมื่อวาน และจะรักต่อไปเรื่อยๆ ⭐",
+      "ยิ้มของเธอคือพลังงานบวกของฉันทั้งวัน",
+      "ถ้าวันนี้เหนื่อย ขอให้รู้ว่ามีฉันคอยกอดเสมอ",
+      "ขอบคุณที่เข้ามาเป็นความสบายใจของกันและกัน",
+      "ต่อให้งานเยอะแค่ไหน ก็เว้นที่ว่างไว้ให้เธอเสมอ",
+      "ตื่นมาก็คิดถึง นอนก็คิดถึง—ครบสูตรแล้วนะ",
+      "ขอสมัครเป็นแฟนคลับเบอร์หนึ่งตลอดชีวิต",
+      "ทุกข้อความที่ส่งไปคือความห่วงใยที่จับต้องได้",
+      "ฉันจะเป็นที่พักใจให้เสมอ—วันนี้และทุกวัน",
+      "ถ้าเธอเป็นฟ้า ฉันจะเป็นเมฆนุ่มๆ ไปกอด",
+      "เธอเก่งมาก ภูมิใจในตัวเธอทุกวันเลย",
+      "แจ้งเตือน: วันนี้ต้องได้รับกอดอย่างน้อยหนึ่งครั้งนะ 💞",
+      "คิดถึงแบบเป็นกิจวัตร บอกรักแบบเป็นนิสัย",
+      "เธอคือเพลงโปรดที่เปิดซ้ำทั้งวัน",
+      "อยู่ไกลแค่ไหน หัวใจก็ใกล้ติดกัน",
+      "วันนี้ทำดีที่สุดแล้ว พักหน่อยนะคนเก่ง",
+      "ให้ฉันเป็นเหตุผลของรอยยิ้มเธอได้ไหม",
+      "กาแฟช่วยปลุกแค่ร่างกาย แต่เธอปลุกทั้งหัวใจ",
+      "ฉันนี่แหละ แฟนคลับเธออย่างเป็นทางการ",
+      "ขอเก็บเธอไว้ในทุกเช้า ทุกเย็น และทุกความฝัน",
+      "มีข่าวดีจะบอก… ฉันยังรักเหมือนเดิม เพิ่มทุกวัน",
+      "ขอบคุณที่เป็นบ้านให้หัวใจฉันกลับมาเสมอ",
+      "แพลนวันนี้: รักเธอ → คิดถึงเธอ → หอมแก้ม (ถ้าได้เจอ) 💖",
+      "ถ้าความรักเป็นวิชา ฉันยอมสอบซ่อมเพื่อได้เรียนกับเธอใหม่ทุกวัน",
+      "ยื่นมือมาสิ จะจับไว้แน่นกว่าเมื่อวาน",
+      "ทุกครั้งที่โทรศัพท์สั่น ฉันหวังว่าเป็นเธอเสมอ"
+    ];
+
+    function newMsg(){
+      const el=document.getElementById('msg');
+      el.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+    }
+
+    // Title & date in English
+    document.getElementById('today').textContent = new Date().toLocaleDateString('en-US',{
+      weekday:'long', year:'numeric', month:'long', day:'numeric'
+    });
+
+    // Add background pattern layer element once DOM is ready
+    document.addEventListener('DOMContentLoaded',()=>{
+      if(!document.querySelector('.pattern')){
+        const p=document.createElement('div'); p.className='pattern'; document.body.appendChild(p);
+      }
+    });
+
+    newMsg();
+  </script>
+</body>
+</html>
